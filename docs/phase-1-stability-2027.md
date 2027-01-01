@@ -57,8 +57,10 @@ is part of this work.
    secret history and rotate actual affected secrets if any. Initial tracked
    text pattern scan found only documentation/test placeholders for searched
    credential types; it is not a historical or comprehensive secret audit.
-7. Resolve broader pre-existing test-suite failures separately rather than
-   hiding them, and verify all signed-in workflows against the test environment.
+7. Require the isolated regression suite to pass before publishing. The old
+   invitation transport test now supplies explicit adult verification and also
+   checks that unverified invitations cannot reach the backend. Verify all
+   signed-in workflows against the authorized test environment.
 
 ## Local verification
 The browser test uses synthetic data and blocks external network requests.

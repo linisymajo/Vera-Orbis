@@ -19,8 +19,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Website and payment-presentation tests
-        run: node --test tests/web-experience.test.mjs tests/contact-handoff.test.mjs tests/payment-summary-privacy.test.mjs
+      - name: Install academic test dependencies
+        run: npm ci --prefix supabase/functions/academic-ai
+      - name: Isolated regression suite
+        run: npm test
       - name: Install isolated browser
         run: npx playwright install --with-deps chromium --only-shell
       - name: Desktop, mobile and contact handoff
