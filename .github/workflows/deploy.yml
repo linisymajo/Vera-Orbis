@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify website and financial presentation
+        run: node --test tests/web-experience.test.mjs tests/contact-handoff.test.mjs tests/payment-summary-privacy.test.mjs
+
       - name: Build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL }}

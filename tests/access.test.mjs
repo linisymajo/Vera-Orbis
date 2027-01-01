@@ -1507,7 +1507,7 @@ test('public landing page reintegrates Mandarin Chinese across navbar, hero, B2C
   assert.match(mainJs, /class="mobile-lang-chip">Mandarín<\/a>/)
 
   // 3. Hero Section Subtitle: Exact requested copy
-  const expectedHeroSub = 'Acompañamiento personalizado en inglés, francés y mandarín para personas y equipos que necesitan comunicarse con soltura, rigor y contexto cultural real.'
+  const expectedHeroSub = 'Clases personalizadas de inglés, francés y mandarín, con práctica conversacional, seguimiento académico y contexto cultural.'
   assert.ok(mainJs.includes(expectedHeroSub), 'Hero subtitle must include the exact requested three-language phrase')
 
   // 4. B2C Showcase: Mandarin Card
@@ -1515,8 +1515,9 @@ test('public landing page reintegrates Mandarin Chinese across navbar, hero, B2C
   assert.match(mainJs, /Mandarín: Comunicación, Cultura &amp; Negocios/)
   assert.match(mainJs, /Pensamiento directo y soltura comunicativa desde las primeras sesiones/)
   assert.match(mainJs, /Comprensión fonética \(pinyin\)/)
-  assert.match(mainJs, /HSK 1 A 6/)
-  assert.match(mainJs, /preparación estratégica para exámenes oficiales/i)
+  assert.match(mainJs, /Nivel inicial/)
+  assert.doesNotMatch(mainJs, /HSK 1 A 6/)
+  assert.match(mainJs, /Objetivos de examen sujetos a disponibilidad/i)
 
   // 5. B2B Corporate Section: Mandarín Comercial & Protocolo de Negocios
   assert.match(mainJs, /class="format-card format-mandarin-b2b"/)

@@ -226,7 +226,9 @@ test('enrollment writes are single attempts and never reuse or populate the enro
   await assert.rejects(initializeEnrollmentProfile(client), error => isEnrollmentServiceUnavailable(error) && error.rpc === 'initialize_student_profile')
   assert.deepEqual(calls.rpc, [['initialize_student_profile']])
   client.response = () => { throw new TypeError('fetch failed') }
-  await assert.rejects(createStudentInvitation(client, 'person@example.test'), error => error.reason === 'transport')
+  await assert.rejects(createStudentInvitation(client, 'person@example.test'), /Confirm adult admission/)
+  assert.equal(calls.rpc.length, 1, 'unverified invitations must not reach the backend')
+  await assert.rejects(createStudentInvitation(client, 'person@example.test', true), error => error.reason === 'transport')
   assert.equal(calls.rpc.length, 2)
   client.response = { data: approved() }
   assert.equal((await readEnrollmentAccess(client)).academic_access, true)

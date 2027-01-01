@@ -553,6 +553,7 @@ export async function loadPlatform({ retryEnrollment = false } = {}) {
         supabase
           .from('student_payment_summary')
           .select('*')
+          .eq('student_id', student.id)
           .order('created_at', { ascending: false }),
 
         supabase
@@ -611,6 +612,7 @@ export async function loadPlatform({ retryEnrollment = false } = {}) {
         packagesRes.error ? [] : (packagesRes.data || []),
       payments:
         paymentsRes.error ? [] : (paymentsRes.data || []),
+      financeAvailability: { packagesUnavailable: Boolean(packagesRes.error), paymentsUnavailable: Boolean(paymentsRes.error) },
       culture:
         cultureRes.error ? [] : (cultureRes.data || []),
       messages:
@@ -1432,7 +1434,8 @@ if (sourceElement) {
         platformData.packages,
         platformData.payments,
         platformData.culture,
-        platformData.messages
+        platformData.messages,
+        platformData.financeAvailability
       )
 
 
@@ -1818,7 +1821,8 @@ if (sourceElement) {
       platformData.packages,
       platformData.payments,
       platformData.culture,
-      platformData.messages
+      platformData.messages,
+      platformData.financeAvailability
     )
 
 

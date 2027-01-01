@@ -849,7 +849,8 @@ export function renderPlatformView(
   packages = [],
   payments = [],
   culture = [],
-  messages = []
+  messages = [],
+  financeAvailability = {}
 ) {
   const uiLang = normalizeInterfaceLanguage(
     student?.interfaceLanguage ||
@@ -1048,7 +1049,7 @@ export function renderPlatformView(
       return `<section class="platform-detail-section">${renderCalendar(classes, attendance, student)}</section>`
 
     case 'packages':
-      return `<section class="platform-detail-section">${renderPackages(packages, payments, student)}</section>`
+      return `<section class="platform-detail-section">${renderPackages(packages, payments, student, financeAvailability)}</section>`
 
     case 'culture':
       return `<section class="platform-detail-section">${renderCulture(culture, student)}</section>`

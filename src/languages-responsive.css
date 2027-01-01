@@ -1,0 +1,163 @@
+/* The dedicated language page uses its own card markup. Keep its intrinsic
+   image and content sizes from widening the CSS Grid beyond the viewport. */
+.languages-three-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.languages-three-grid .lang-showcase-card {
+  min-width: 0;
+  min-height: 0;
+  animation: none;
+  --language-accent: #6c3bff;
+}
+.languages-three-grid .french-theme { --language-accent: #0e8577; }
+.languages-three-grid .mandarin-theme { --language-accent: #b9431c; }
+.languages-three-grid .lang-card-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  height: 100%;
+}
+.languages-three-grid .lang-card-face {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  height: auto;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.languages-three-grid .lang-card-back {
+  inset: auto;
+  padding: clamp(18px, 2vw, 26px);
+  overflow: hidden;
+  gap: 22px;
+}
+.languages-three-grid .lang-card-face[inert] {
+  pointer-events: none;
+}
+.languages-three-grid .card-image-wrap {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #e9e3db;
+}
+.languages-three-grid .card-cover-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.languages-three-grid .card-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.languages-three-grid .card-image-wrap .card-badge-row {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+}
+.languages-three-grid .card-kicker-tag,
+.languages-three-grid .card-level-pill {
+  color: #183b66;
+  background: #fff9f0;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  padding: 5px 10px;
+  border-radius: 99px;
+}
+.languages-three-grid .card-level-pill { color: #fff; background: #183b66; }
+.languages-three-grid .card-body-content {
+  padding: clamp(18px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 14px;
+}
+.languages-three-grid .card-lang-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #183b66;
+  font-size: clamp(27px, 3vw, 38px);
+  margin: 0;
+}
+.languages-three-grid .card-lang-subtitle { color: #183b66; font-size: 15px; font-weight: 650; margin: 0; }
+.languages-three-grid .card-highlights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.languages-three-grid .highlight-item { display: flex; align-items: flex-start; gap: 10px; }
+.languages-three-grid .highlight-bullet { color: var(--language-accent); font-size: 25px; line-height: 1; }
+.languages-three-grid .highlight-text { min-width: 0; font-size: 14px; color: #183b66; line-height: 1.5; }
+.languages-three-grid .highlight-text strong,
+.languages-three-grid .highlight-text span { display: block; }
+.languages-three-grid .card-footer-action,
+.languages-three-grid .card-back-footer {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+}
+.languages-three-grid .card-footer-action { padding-top: 14px; }
+.languages-three-grid .btn-card-flip-action,
+.languages-three-grid .btn-card-flip-return,
+.languages-three-grid .btn-direct-orient,
+.languages-three-grid .btn-card-primary-cta {
+  min-height: 44px;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: normal;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.languages-three-grid .btn-direct-orient,
+.languages-three-grid .btn-card-primary-cta {
+  color: #fff;
+  background: var(--language-accent);
+  border: 1px solid var(--language-accent);
+  font-weight: 700;
+}
+.languages-three-grid .card-back-header,
+.languages-three-grid .card-back-body,
+.languages-three-grid .back-detail-list {
+  display: grid;
+  gap: 16px;
+}
+.languages-three-grid .back-title {
+  margin: 0;
+  font: 600 clamp(24px, 2.5vw, 32px)/1.2 'Playfair Display', Georgia, serif;
+  color: #183b66;
+}
+.languages-three-grid .back-insight-block {
+  padding: 16px;
+  border-left: 3px solid var(--language-accent);
+  background: #fff;
+  border-radius: 10px;
+}
+.languages-three-grid .back-block-label { font-size: 11px; font-weight: 750; color: var(--language-accent); }
+.languages-three-grid .back-quote { margin: 10px 0; font: 600 23px/1.35 'Playfair Display', Georgia, serif; color: #183b66; }
+.languages-three-grid .back-quote-meaning,
+.languages-three-grid .back-detail-row { margin: 0; font-size: 14px; line-height: 1.5; color: #183b66; }
+.languages-three-grid .back-detail-row strong { display: block; }
+.languages-three-grid button:focus-visible { outline: 3px solid #183b66; outline-offset: 3px; }
+@media (max-width: 1080px) {
+  .languages-three-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .languages-three-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .languages-three-grid .lang-card-inner { transition: none; }
+}
