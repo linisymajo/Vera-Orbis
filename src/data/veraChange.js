@@ -31,3 +31,27 @@ export const demoLesson = {
   ],
   mission:'Preséntate, responde al saludo y pregunta a la otra persona qué la trae aquí. Practica durante 30 segundos.'
 }
+
+Object.assign(demoLesson,{
+ reading:'Emma joins a small conversation group after work. Jay is new to the group. He wants to practice English before a trip. They meet again next Thursday.',
+ examples:['I’m here to practice English.','What brings you here today?'],
+ writing:{prompt:'Escribe un saludo, tu nombre, por qué estudias inglés y una pregunta.',model:'Hi! I’m Alex. I’m here to practice English. What brings you here?'},
+ roleplay:[
+  {prompt:'Hi! How are you doing?',options:['I’m doing well, thanks.','The bus is late.','Two kilos, please.'],correct:0,feedback:'I’m doing well, thanks.'},
+  {prompt:'I’m Alex. Pleased to meet you.',options:['I need a ticket.','Pleased to meet you, too.','At eleven.'],correct:1,feedback:'Pleased to meet you, too.'},
+  {prompt:'What brings you here?',options:['On the third floor.','It costs ten dollars.','I’m here to practice English.'],correct:2,feedback:'I’m here to practice English.'}
+ ]
+})
+demoLesson.phrases.push(
+ {en:'How’s your day going?',es:'¿Cómo va tu día?'},
+ {en:'I’m here to practice English.',es:'Estoy aquí para practicar inglés.'},
+ {en:'See you next time.',es:'Hasta la próxima.'},
+ {en:'Could you repeat that, please?',es:'¿Podrías repetir eso, por favor?'}
+)
+demoLesson.questions.push(
+ {type:'reading',prompt:'Why does Jay want to practice English?',options:['Before a trip','To buy a jacket','For a cooking competition'],correct:0,feedback:'Before a trip'},
+ {type:'reading',prompt:'When will they meet again?',options:['Next Monday','Next Thursday','Tonight'],correct:1,feedback:'Next Thursday'},
+ {type:'grammar',prompt:'I ___ here to practice English.',options:['are','is','am'],correct:2,feedback:'am'},
+ {type:'vocabulary',prompt:'Hasta la próxima.',options:['See you next time.','How’s your day going?','Could you repeat that, please?'],correct:0,feedback:'See you next time.'},
+ {type:'vocabulary',prompt:'¿Podrías repetir eso, por favor?',options:['See you next time.','Could you repeat that, please?','I’m here to practice English.'],correct:1,feedback:'Could you repeat that, please?'}
+)
