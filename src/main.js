@@ -1,5 +1,6 @@
 import './style.css'
 import './home-redesign.css'
+import './commercial.css'
 import { renderSiteFooter } from './components/siteFooter.js'
 import { renderConversionModals, initConversionModals } from './components/conversionModals.js'
 
@@ -49,8 +50,8 @@ document.querySelector('#app').innerHTML = `
         </div>
       </div>
 
-      <a href="/method" class="nav-link">Cómo enseñamos</a>
-      <a href="/experiences" class="nav-link">Experiencias</a>
+      <a href="/programas/" class="nav-link">Programas</a>
+      <a href="/digital/" class="nav-link">Vera Digital</a>
       <a href="/contact" class="nav-link nav-link-b2b">
         <span>Let's Connect</span>
         <span class="badge-b2b" aria-hidden="true">B2B</span>
@@ -98,6 +99,8 @@ document.querySelector('#app').innerHTML = `
         <a href="/" class="mobile-nav-link is-active">Inicio</a>
         <a href="/who-we-are" class="mobile-nav-link">Quiénes somos</a>
         <a href="/languages" class="mobile-nav-link">Nuestros idiomas</a>
+        <a href="/programas/" class="mobile-nav-link">Programas</a>
+        <a href="/digital/" class="mobile-nav-link">Vera Digital</a>
         <a href="/method" class="mobile-nav-link">Cómo enseñamos</a>
         <a href="/experiences" class="mobile-nav-link">Experiencias &amp; Ecosistema</a>
         <a href="/contact" class="mobile-nav-link mobile-link-b2b">
@@ -795,6 +798,14 @@ document.querySelector('#app').innerHTML = `
          PUERTAS DEL UNIVERSO VERA ORBIS (MARFIL SÓLIDO #FFF9F0)
     ================================================================== -->
 
+    <section class="vo-portals-doors-world" aria-labelledby="commercial-home-title">
+      <div class="section-container">
+        <div class="vo-shop-home">
+          <article><p class="vo-shop-kicker">PROGRAMAS DE IDIOMAS</p><h2 id="commercial-home-title">Aprende con un plan hecho para ti.</h2><p>Clases individuales desde $55.000 COP por hora. Conoce las modalidades y solicita tu orientación inicial sin costo.</p><a class="vo-shop-link" href="/programas/">Ver programas y tarifas →</a></article>
+          <article><p class="vo-shop-kicker">VERA DIGITAL</p><h2>Tu aprendizaje, a tu ritmo.</h2><p>Prueba recursos interactivos de inglés, diseñados para llevar lo que aprendes a la vida real.</p><a class="vo-shop-link" href="/digital/">Explorar Vera Digital →</a></article>
+        </div>
+      </div>
+    </section>
     <section class="vo-portals-doors-world" id="portales">
       <div class="vo-section-header-compact">
         <span class="vo-solid-tag tag-orange">ELIGE TU PUERTA</span>
