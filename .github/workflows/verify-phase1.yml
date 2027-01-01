@@ -27,3 +27,6 @@ jobs:
         run: npx playwright install --with-deps chromium --only-shell
       - name: Desktop, mobile and contact handoff
         run: node tests/public-site.browser.mjs
+
+      - name: Vera Change demo, private access and saved progress
+        run: node tests/vera-change.browser.mjs

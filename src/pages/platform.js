@@ -194,6 +194,7 @@ export function renderPlatform(
             <a href="#notifications" data-platform-view="notifications">${t('notifications', uiLang)} <span data-academic-unread class="academic-unread-badge" hidden></span></a>
 
             <details class="platform-nav-more"><summary>${t('moreMenu', uiLang)}</summary><div>
+            <a href="/digital/change/?aula=1">Vera Change</a>
             <a href="#learning-plans" data-platform-view="learning-plans">${t('learningPlan', uiLang)}</a>
             <a href="#finals" data-platform-view="finals">${t('finalAssessments', uiLang)}</a>
             <a
