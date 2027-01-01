@@ -24,6 +24,7 @@ export default defineConfig({
         contact: resolve(rootDir, 'contact/index.html'),
         programs: resolve(rootDir, 'programas/index.html'),
         digital: resolve(rootDir, 'digital/index.html'),
+        change: resolve(rootDir, 'digital/change/index.html'),
         platform: resolve(rootDir, 'platform.html'),
         teacher: resolve(rootDir, 'teacher.html'),
         login: resolve(rootDir, 'login.html'),

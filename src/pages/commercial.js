@@ -57,6 +57,13 @@ const digital = `
       <figure class="shop-hero-photo"><img src="/images/method-learn.jpg" alt="Material de aprendizaje" fetchpriority="high"></figure>
     </div>
   </section>
+  <section class="shop-container" style="padding-top:50px">
+    <div class="vo-shop-home" style="display:block"><article>
+      <p class="vo-shop-kicker">VERA DIGITAL · EXPERIENCIA INSIGNIA</p><h2>Vera Change — English for Real Life</h2>
+      <p>30 misiones, seis etapas, práctica interactiva y un recorrido a tu ritmo. Explora una misión gratuita.</p>
+      <a class="vo-shop-link" href="/digital/change/">Descubrir Vera Change →</a>
+    </article></div>
+  </section>
   <section class="shop-container shop-pricing" id="recursos">
     <div class="shop-heading"><p class="shop-eyebrow">COLECCIÓN EN DESARROLLO</p><h2>Pequeños pasos. Grandes conexiones.</h2><p>Prueba estos ejercicios gratuitos. Las colecciones completas y sus precios se anunciarán cuando estén disponibles.</p></div>
     <div class="shop-plan-grid shop-product-grid">
