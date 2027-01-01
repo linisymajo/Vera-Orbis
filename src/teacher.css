@@ -3038,3 +3038,20 @@ a {
     width: 100%;
   }
 }
+
+/* Private commercial workspace: only loaded teacher-owned leads. */
+.crm-summary{margin-bottom:18px}
+.crm-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.crm-metrics>div{padding:13px;background:#f5f2fe;border:1px solid #e2dcf4;border-radius:12px;display:flex;flex-direction:column;gap:4px}
+.crm-metrics strong{color:#183b66;font-size:1.5rem;font-weight:700}
+.crm-metrics span{color:#546176;font-size:.78rem}
+.crm-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.crm-filters label:first-child{grid-column:1/-1}
+.crm-filters label,.crm-lead-edit label{display:grid;gap:5px;font-size:.81rem;font-weight:600;color:#183b66}
+.crm-filters input,.crm-filters select,.crm-lead-edit input,.crm-lead-edit select,.crm-lead-edit textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #d7dbea;border-radius:8px;font:inherit;background:white;color:#183b66}
+.crm-lead{border-top:1px solid #e5e1ec;padding:15px 0;margin-top:8px;min-width:0}
+.crm-lead-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.crm-lead p{overflow-wrap:anywhere}
+.crm-lead-edit{display:grid;gap:9px;margin-top:10px}
+.crm-whatsapp{display:inline-block;color:#146b51;font-size:.82rem;font-weight:700;text-decoration:underline;padding:6px 0}
+@media(max-width:700px){.crm-metrics{grid-template-columns:1fr 1fr}.crm-filters{grid-template-columns:1fr}}

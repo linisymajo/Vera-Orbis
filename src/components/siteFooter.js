@@ -31,6 +31,8 @@ export function renderSiteFooter() {
           <li><a href="/" class="footer-link">Inicio</a></li>
           <li><a href="/who-we-are" class="footer-link">Quiénes somos</a></li>
           <li><a href="/languages" class="footer-link">Nuestros idiomas</a></li>
+          <li><a href="/programas/" class="footer-link">Programas y tarifas</a></li>
+          <li><a href="/digital/" class="footer-link">Vera Digital</a></li>
           <li><a href="/method" class="footer-link">Cómo enseñamos</a></li>
           <li><a href="/experiences" class="footer-link">Experiencias &amp; Ecosistema</a></li>
           <li><a href="/contact" class="footer-link">Let's Connect</a></li>

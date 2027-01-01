@@ -37,7 +37,7 @@ try {
   }
   for (const width of [360, 768, 1363]) {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of ['/', '/who-we-are/', '/method/', '/experiences/', '/contact/']) {
+    for (const path of ['/', '/who-we-are/', '/method/', '/experiences/', '/contact/', '/programas/', '/digital/']) {
       await page.goto(url + path)
       await page.locator('main').waitFor()
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow: ' + path + ' at ' + width)
@@ -95,6 +95,25 @@ try {
   assert.match(await page.locator('#newsletter-success').textContent(), /todavía no está registrado/)
   assert.equal(await page.evaluate(() => localStorage.getItem('vo_newsletter_subscribers')), null)
   checks++
+  await page.goto(url + '/programas/')
+  await page.locator('.shop-plan.featured').waitFor()
+  assert.match(await page.locator('.shop-plan.featured').textContent(), /\$55\.000/)
+  await page.locator('[data-assessment]').first().click()
+  await page.locator('#orientation-modal').waitFor({ state: 'visible' })
+  checks++
+  await page.goto(url + '/digital/')
+  assert.equal(await page.locator('[data-sample]').count(), 3)
+  for (const [id,answers] of [['everyday',[1,0,2]],['grammar',[1,2,0]],['travel',[0,1,2]]]) {
+    await page.locator('[data-sample="'+id+'"]').click()
+    for (const [i,n] of answers.entries()) await page.locator('#sample-form input[name="q'+i+'"][value="'+n+'"]').check()
+    await page.getByRole('button',{name:'Comprobar respuestas'}).click()
+    assert.match(await page.locator('.shop-score').textContent(), /3 de 3/)
+    assert.equal(await page.locator('[data-correct="true"]').count(),3)
+    await page.locator('[data-close-sample]').click()
+    assert.equal(await page.locator('#free-sample').isVisible(),false)
+    checks++
+  }
+  assert.equal(await page.evaluate(()=>localStorage.length), 0)
   console.log('Public website browser checks passed:', checks)
 } finally {
   await browser?.close()

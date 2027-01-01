@@ -11,6 +11,8 @@ export function renderSiteNav({ activePage = 'home' } = {}) {
   const isLang = activePage === 'languages'
   const isMethod = activePage === 'method'
   const isExp = activePage === 'experiences'
+  const isPrograms = activePage === 'programs'
+  const isDigital = activePage === 'digital'
   const isContact = activePage === 'contact'
 
   return `
@@ -55,8 +57,8 @@ export function renderSiteNav({ activePage = 'home' } = {}) {
         </div>
       </div>
 
-      <a href="/method" class="nav-link ${isMethod ? 'is-active' : ''}" ${isMethod ? 'aria-current="page"' : ''}>Cómo enseñamos</a>
-      <a href="/experiences" class="nav-link ${isExp ? 'is-active' : ''}" ${isExp ? 'aria-current="page"' : ''}>Experiencias</a>
+      <a href="/programas/" class="nav-link ${isPrograms ? 'is-active' : ''}" ${isPrograms ? 'aria-current="page"' : ''}>Programas</a>
+      <a href="/digital/" class="nav-link ${isDigital ? 'is-active' : ''}" ${isDigital ? 'aria-current="page"' : ''}>Vera Digital</a>
       <a href="/contact" class="nav-link nav-link-b2b ${isContact ? 'is-active' : ''}" ${isContact ? 'aria-current="page"' : ''}>
         <span>Let's Connect</span>
         <span class="badge-b2b" aria-hidden="true">B2B</span>
@@ -107,6 +109,8 @@ export function renderSiteNav({ activePage = 'home' } = {}) {
         <a href="/" class="mobile-nav-link ${isHome ? 'is-active' : ''}">Inicio</a>
         <a href="/who-we-are" class="mobile-nav-link ${isWho ? 'is-active' : ''}">Quiénes somos</a>
         <a href="/languages" class="mobile-nav-link ${isLang ? 'is-active' : ''}">Nuestros idiomas</a>
+        <a href="/programas/" class="mobile-nav-link ${isPrograms ? 'is-active' : ''}">Programas</a>
+        <a href="/digital/" class="mobile-nav-link ${isDigital ? 'is-active' : ''}">Vera Digital</a>
         <a href="/method" class="mobile-nav-link ${isMethod ? 'is-active' : ''}">Cómo enseñamos</a>
         <a href="/experiences" class="mobile-nav-link ${isExp ? 'is-active' : ''}">Experiencias &amp; Ecosistema</a>
         <a href="/contact" class="mobile-nav-link mobile-link-b2b ${isContact ? 'is-active' : ''}">

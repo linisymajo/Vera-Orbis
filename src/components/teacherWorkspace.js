@@ -1,3 +1,4 @@
+import { leadStages, pipelineSummary, filterLeads, followUpStatus, leadWhatsApp, bogotaInput, bogotaISO } from '../lib/commercialCRM.js'
 import { sendAcademicMessage } from '../lib/messaging.js'
 import { mountAcademicAI } from './academicAI.js'
 import { mountExerciseStudio } from './exerciseStudio.js'
@@ -1398,129 +1399,134 @@ async function savePackageAssignment(event, panel) {
 }
 
 async function loadLeads(panel) {
-  const { data, error } = await supabase
-    .from('leads')
+  panel.innerHTML = '<p class="teacher-muted" role="status">Cargando tus prospectos…</p>'
+  const user = await getCurrentUser()
+  if (!user?.id) {
+    panel.innerHTML = '<p role="alert">Inicia sesión para consultar tus prospectos.</p>'
+    return
+  }
+  const { data, error } = await supabase.from('leads')
     .select('id, name, email, phone, language, level, stage, next_follow_up_at, notes, created_at')
-    .order('created_at', { ascending: false })
-    .limit(50)
-
+    .eq('teacher_id', user.id).order('created_at', { ascending: false }).limit(101)
   if (error) {
-    console.warn('Leads query notice:', error.message)
-    renderMigrationState(panel, 'Leads and follow-up', 'Leads table not yet initialized. Apply migration 0007_teacher_management_enhancements.sql in Supabase.')
+    panel.innerHTML = '<p role="alert">No pudimos consultar tus prospectos. Verifica tu conexión y los permisos de la cuenta.</p><button type="button" class="teacher-secondary-button" data-leads-retry>Reintentar</button>'
+    panel.querySelector('[data-leads-retry]').addEventListener('click',()=>loadLeads(panel))
     return
   }
 
-  const leads = data || []
+  const truncated=(data||[]).length>100
+  let leads=(data||[]).slice(0,100), filter='all', followUp='all', search=''
+  const options = value => leadStages.map(([key,label])=>`<option value="${key}"${value===key?' selected':''}>${label}</option>`).join('')
+  const labels = {overdue:'Vencido',today:'Hoy',upcoming:'Próximo',unscheduled:'Sin fecha',closed:'Cerrado'}
   panel.innerHTML = `
-    <div class="teacher-action-grid">
+    <div class="teacher-list-card crm-summary" aria-label="Resumen de prospectos">
+      <h3>Seguimiento comercial</h3>
+      <p class="teacher-muted">Solo tus registros. Una conversión no es un ingreso: confirma los pagos en Finanzas.</p>
+      <div class="crm-metrics" data-crm-metrics></div>
+      ${truncated?'<p role="status">Mostrando los 100 registros más recientes; el resumen y las búsquedas se limitan a ellos.</p>':''}
+    </div>
+    <div class="teacher-action-grid crm-grid">
       <form class="teacher-form-card" id="teacher-lead-form">
-        <div><p class="teacher-label">CRM</p><h3>Add a lead</h3></div>
-        <label>Name<input name="name" required placeholder="Lead full name"></label>
-        <label>Email<input name="email" type="email" placeholder="student@example.com"></label>
-        <label>Phone<input name="phone" placeholder="+57 300 0000000"></label>
-        <label>Language<input name="language" placeholder="e.g. English, French"></label>
-        <label>Stage<select name="stage">
-          <option value="new">New</option>
-          <option value="contacted">Contacted</option>
-          <option value="assessment">Assessment</option>
-          <option value="offer">Offer</option>
-          <option value="payment_pending">Payment pending</option>
-          <option value="converted">Converted</option>
-          <option value="lost">Lost</option>
-        </select></label>
-        <label>Next follow-up<input name="next_follow_up_at" type="datetime-local"></label>
-        <label>Notes<textarea name="notes" rows="3" placeholder="Interests, schedule preferences..."></textarea></label>
-        <button class="teacher-primary-button" type="submit">Save lead</button><p class="teacher-form-status" data-form-status></p>
+        <div><p class="teacher-label">CRM</p><h3>Nuevo prospecto</h3></div>
+        <label>Nombre<input name="name" required maxlength="120" placeholder="Nombre completo"></label>
+        <label>Correo<input name="email" type="email" maxlength="254" placeholder="correo@ejemplo.com"></label>
+        <label>Teléfono<input name="phone" maxlength="32" placeholder="+57 300 0000000"></label>
+        <label>Idioma<input name="language" maxlength="60" placeholder="Inglés, francés…"></label>
+        <label>Etapa<select name="stage">${options('new')}</select></label>
+        <label>Próximo seguimiento (hora Colombia)<input name="next_follow_up_at" type="datetime-local"></label>
+        <label>Notas<textarea name="notes" maxlength="2000" rows="3" placeholder="Intereses, horarios, acuerdos…"></textarea></label>
+        <button class="teacher-primary-button" type="submit">Guardar prospecto</button><p class="teacher-form-status" data-form-status role="status"></p>
       </form>
       <div class="teacher-list-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <h3 style="margin:0;">Follow-up pipeline (${leads.length})</h3>
-          </div>
-          <div class="teacher-filter-bar" style="margin:0;">
-            <button type="button" class="teacher-filter-btn is-active" data-lead-filter="all">All</button>
-            <button type="button" class="teacher-filter-btn" data-lead-filter="new">New</button>
-            <button type="button" class="teacher-filter-btn" data-lead-filter="contacted">Contacted</button>
-            <button type="button" class="teacher-filter-btn" data-lead-filter="assessment">Assessment</button>
-            <button type="button" class="teacher-filter-btn" data-lead-filter="converted">Converted</button>
-          </div>
+        <h3>Tu agenda comercial</h3>
+        <div class="crm-filters">
+          <label>Buscar<input data-lead-search type="search" placeholder="Nombre, contacto, idioma…"></label>
+          <label>Etapa<select data-lead-filter><option value="all">Todas las etapas</option>${options('')}</select></label>
+          <label>Seguimiento<select data-follow-filter><option value="all">Todos</option><option value="overdue">Vencidos</option><option value="today">Hoy</option><option value="upcoming">Próximos</option><option value="unscheduled">Sin fecha</option><option value="closed">Cerrados</option></select></label>
         </div>
-        ${leads.length ? `
-          <ul style="margin:0;">
-            ${leads.map(item => `
-              <li class="teacher-lead-item" data-lead-stage-val="${escapeHtml(item.stage || 'new')}" style="padding:12px 0;border-bottom:1px solid var(--vo-border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <strong>${escapeHtml(item.name)}</strong>
-                    <span class="teacher-badge badge-${escapeHtml(item.stage)}">${escapeHtml(item.stage)}</span>
-                    ${item.language ? `<span class="teacher-badge badge-global">${escapeHtml(item.language)}</span>` : ''}
-                  </div>
-                  <small style="color:var(--vo-muted);display:block;margin-top:2px;">
-                    ${item.email ? `Email: ${escapeHtml(item.email)} · ` : ''}${item.phone ? `Tel: ${escapeHtml(item.phone)} · ` : ''}
-                    Follow-up: ${item.next_follow_up_at ? formatDate(item.next_follow_up_at) : 'Not scheduled'}
-                  </small>
-                  ${item.notes ? `<p style="margin:4px 0 0;font-size:12px;color:rgba(24,59,102,0.8);">${escapeHtml(item.notes)}</p>` : ''}
-                </div>
-                <div class="teacher-inline-actions">
-                  <select data-lead-stage-select="${escapeHtml(item.id)}" style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--vo-border);">
-                    <option value="new"${item.stage === 'new' ? ' selected' : ''}>New</option>
-                    <option value="contacted"${item.stage === 'contacted' ? ' selected' : ''}>Contacted</option>
-                    <option value="assessment"${item.stage === 'assessment' ? ' selected' : ''}>Assessment</option>
-                    <option value="offer"${item.stage === 'offer' ? ' selected' : ''}>Offer</option>
-                    <option value="payment_pending"${item.stage === 'payment_pending' ? ' selected' : ''}>Payment pending</option>
-                    <option value="converted"${item.stage === 'converted' ? ' selected' : ''}>Converted</option>
-                    <option value="lost"${item.stage === 'lost' ? ' selected' : ''}>Lost</option>
-                  </select>
-                  <button type="button" class="teacher-danger-button" data-delete-lead-id="${escapeHtml(item.id)}" data-lead-name="${escapeHtml(item.name)}" style="padding:4px 8px;font-size:11px;">Eliminar</button>
-                </div>
-              </li>
-            `).join('')}
-          </ul>
-        ` : '<p class="teacher-muted">No leads in the pipeline.</p>'}
+        <p class="teacher-form-status" data-list-status role="status"></p>
+        <div data-lead-list></div>
       </div>
-    </div>
-  `
+    </div>`
+  const list=panel.querySelector('[data-lead-list]')
+  const status=panel.querySelector('[data-list-status]')
+  function message(node,text,failed=false) {
+    node.textContent=text
+    node.classList.toggle('is-error',failed)
+    node.classList.toggle('is-success',!failed)
+  }
+  function renderList() {
+    const count=pipelineSummary(leads)
+    panel.querySelector('[data-crm-metrics]').innerHTML = [
+      ['Activos',count.open],['Vencidos',count.overdue],['Hoy',count.today],['Pago pendiente',count.pending]
+    ].map(([label,value])=>`<div><strong>${value}</strong><span>${label}</span></div>`).join('')
+    const filtered=filterLeads(leads,{stage:filter,followUp,search})
+    list.innerHTML=filtered.length?filtered.map(item=>{
+      const wa=leadWhatsApp(item.phone), follow=followUpStatus(item)
+      return `<article class="teacher-lead-item crm-lead" data-lead-id="${escapeHtml(item.id)}">
+        <div class="crm-lead-head"><strong>${escapeHtml(item.name)}</strong><span class="teacher-badge badge-global">${labels[follow]}</span></div>
+        <p class="teacher-muted">${[item.language,item.email,item.phone].filter(Boolean).map(escapeHtml).join(' · ')||'Sin contacto registrado'}</p>
+        ${wa?`<a class="crm-whatsapp" href="${wa}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>`:''}
+        <form class="crm-lead-edit">
+          <label>Etapa<select name="stage" data-lead-stage-select="${escapeHtml(item.id)}">${options(item.stage)}</select></label>
+          <label>Seguimiento (Colombia)<input type="datetime-local" name="next_follow_up_at" value="${bogotaInput(item.next_follow_up_at)}"></label>
+          <label>Notas<textarea name="notes" rows="2" maxlength="2000">${escapeHtml(item.notes||'')}</textarea></label>
+          <div class="teacher-inline-actions"><button type="submit" class="teacher-secondary-button">Guardar cambios</button><button type="button" class="teacher-danger-button" data-delete-lead-id="${escapeHtml(item.id)}">Eliminar</button></div>
+          <p class="teacher-form-status" data-row-status role="status"></p>
+        </form>
+      </article>`
+    }).join(''):'<p class="teacher-muted">No hay prospectos que coincidan con estos filtros.</p>'
+  }
 
-  document.querySelector('#teacher-lead-form')?.addEventListener('submit', async (event) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    const values = Object.fromEntries(new FormData(form).entries())
-    const user = await getCurrentUser()
-    await saveFormRecord(form, form.querySelector('[data-form-status]'), 'leads', {
-      teacher_id: user?.id, name: values.name.trim(), email: values.email.trim() || null, phone: values.phone.trim() || null,
-      language: values.language.trim() || null, stage: values.stage, next_follow_up_at: values.next_follow_up_at ? new Date(values.next_follow_up_at).toISOString() : null,
-      notes: values.notes.trim() || null
-    }, 'Lead saved.')
-    loadLeads(panel)
+  const form=panel.querySelector('#teacher-lead-form')
+  form.addEventListener('submit',async e=>{
+    e.preventDefault()
+    const node=form.querySelector('[data-form-status]'), submit=form.querySelector('button[type="submit"]')
+    const values=Object.fromEntries(new FormData(form))
+    if (!values.name.trim()) {message(node,'Escribe el nombre.',true);return}
+    submit.disabled=true
+    try {
+      const {data:created,error:err}=await supabase.from('leads').insert({
+        teacher_id:user.id,name:values.name.trim(),email:values.email.trim()||null,phone:values.phone.trim()||null,
+        language:values.language.trim()||null,stage:values.stage,next_follow_up_at:bogotaISO(values.next_follow_up_at),notes:values.notes.trim()||null
+      }).select('id, name, email, phone, language, level, stage, next_follow_up_at, notes, created_at').single()
+      if (err||!created?.id) throw new Error('No se confirmó el guardado.')
+      leads=[created,...leads].slice(0,100);form.reset();renderList();message(node,'Prospecto guardado.')
+    } catch { message(node,'No se pudo guardar. Tus datos siguen aquí; vuelve a intentar.',true) }
+    finally {submit.disabled=false}
   })
-
-  panel.querySelectorAll?.('[data-lead-filter]')?.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      panel.querySelectorAll('[data-lead-filter]').forEach(b => b.classList.toggle('is-active', b === btn))
-      const filter = btn.dataset.leadFilter
-      panel.querySelectorAll('.teacher-lead-item').forEach(el => {
-        el.style.display = (filter === 'all' || el.dataset.leadStageVal === filter) ? 'flex' : 'none'
-      })
-    })
+  panel.querySelector('[data-lead-filter]').addEventListener('change',e=>{filter=e.target.value;renderList()})
+  panel.querySelector('[data-follow-filter]').addEventListener('change',e=>{followUp=e.target.value;renderList()})
+  panel.querySelector('[data-lead-search]').addEventListener('input',e=>{search=e.target.value;renderList()})
+  list.addEventListener('submit',async e=>{
+    if(!e.target.matches('.crm-lead-edit'))return
+    e.preventDefault()
+    const edit=e.target, id=edit.closest('[data-lead-id]').dataset.leadId
+    const node=edit.querySelector('[data-row-status]'), submit=edit.querySelector('button[type="submit"]')
+    const values=Object.fromEntries(new FormData(edit))
+    submit.disabled=true
+    try {
+      const patch={stage:values.stage,next_follow_up_at:bogotaISO(values.next_follow_up_at),notes:values.notes.trim()||null,updated_at:new Date().toISOString()}
+      const {data:saved,error:err}=await supabase.from('leads').update(patch).eq('id',id).eq('teacher_id',user.id).select('id').maybeSingle()
+      if(err||saved?.id!==id)throw new Error('No se confirmó el cambio.')
+      leads=leads.map(l=>l.id===id?{...l,...patch}:l);renderList();message(status,'Cambios guardados.')
+    } catch { message(node,'No se confirmaron los cambios. Inténtalo de nuevo.',true) }
+    finally {submit.disabled=false}
   })
-
-  panel.querySelectorAll?.('[data-lead-stage-select]')?.forEach((sel) => {
-    sel.addEventListener('change', async () => {
-      const leadId = sel.dataset.leadStageSelect
-      await supabase.from('leads').update({ stage: sel.value, updated_at: new Date().toISOString() }).eq('id', leadId)
-      loadLeads(panel)
-    })
+  list.addEventListener('click',async e=>{
+    const button=e.target.closest('[data-delete-lead-id]')
+    if(!button)return
+    const id=button.dataset.deleteLeadId, item=leads.find(l=>l.id===id)
+    if(!item||!window.confirm(`¿Eliminar el prospecto "${item.name}"? Esta acción no es reversible.`))return
+    button.disabled=true
+    try {
+      const {data:deleted,error:err}=await supabase.from('leads').delete().eq('id',id).eq('teacher_id',user.id).select('id').maybeSingle()
+      if(err||deleted?.id!==id)throw new Error('No se confirmó la eliminación.')
+      leads=leads.filter(l=>l.id!==id);renderList();message(status,'Prospecto eliminado.')
+    } catch {message(status,'No se confirmó la eliminación. El registro se conserva en la lista.',true)}
+    finally {button.disabled=false}
   })
-
-  panel.querySelectorAll?.('[data-delete-lead-id]')?.forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const name = btn.dataset.leadName || 'este lead'
-      if (!window.confirm(`¿Eliminar el prospecto "${name}"?`)) return
-      btn.disabled = true
-      await supabase.from('leads').delete().eq('id', btn.dataset.deleteLeadId)
-      loadLeads(panel)
-    })
-  })
+  renderList()
 }
 
 async function loadCulture(panel) {
