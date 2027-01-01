@@ -143,16 +143,16 @@ document.querySelector('#app').innerHTML = `
           </h1>
 
           <p class="hero-description">
-            Acompañamiento personalizado en inglés, francés y mandarín para personas y equipos que necesitan comunicarse con soltura, rigor y contexto cultural real.
+            Clases personalizadas de inglés, francés y mandarín, con práctica conversacional, seguimiento académico y contexto cultural. Encuentra tu ruta de aprendizaje en una orientación gratuita.
           </p>
 
           <div class="vo-hero-cta-cluster">
             <button type="button" class="vo-btn-solid vo-btn-orange" id="b2c-primary-cta" aria-haspopup="dialog">
-              <span>Empezar mi viaje</span>
+              <span>Agendar diagnóstico gratis</span>
               <span aria-hidden="true">→</span>
             </button>
 
-            <button type="button" class="vo-btn-solid vo-btn-violet" id="b2c-pathfinder-trigger" aria-haspopup="dialog">
+            <button type="button" class="vo-hero-b2b-pill" id="b2c-pathfinder-trigger" aria-haspopup="dialog">
               <span>Mi ruta en 3 pasos</span>
             </button>
 
@@ -372,11 +372,10 @@ document.querySelector('#app').innerHTML = `
               muted
               loop
               playsinline
-              preload="auto"
+              preload="none"
               aria-label="Video real de bienvenida a Vera Orbis por Lina Celedón"
             >
               <source src="/videos/vera-orbis-intro-web.mp4" type="video/mp4" />
-              <source src="/videos/vera-orbis-intro.mov" type="video/quicktime" />
             </video>
             <span class="vo-video-live-pill" id="vo-video-status-pill">TOCA PARA AUDIO</span>
           </div>
@@ -425,7 +424,7 @@ document.querySelector('#app').innerHTML = `
             <div class="vo-typo-lang-face vo-typo-front">
               <span class="vo-typo-watermark" aria-hidden="true">EN</span>
               <div class="vo-typo-top-row">
-                <span class="vo-typo-level-pill">A1 — C2</span>
+                <span class="vo-typo-level-pill">Nivel según diagnóstico</span>
                 <span class="vo-typo-flip-hint">Gira ↺</span>
               </div>
 
@@ -455,7 +454,7 @@ document.querySelector('#app').innerHTML = `
               <ul class="vo-back-points">
                 <li>Conversación 1 a 1 activa desde el primer día</li>
                 <li>Trabajo global, viajes y presentaciones reales</li>
-                <li>Preparación IELTS, TOEFL &amp; Duolingo</li>
+                <li>Objetivos de examen sujetos a disponibilidad</li>
               </ul>
 
               <div class="vo-back-cta-pair">
@@ -475,7 +474,7 @@ document.querySelector('#app').innerHTML = `
             <div class="vo-typo-lang-face vo-typo-front">
               <span class="vo-typo-watermark" aria-hidden="true">FR</span>
               <div class="vo-typo-top-row">
-                <span class="vo-typo-level-pill">A1 — C1</span>
+                <span class="vo-typo-level-pill">Nivel según diagnóstico</span>
                 <span class="vo-typo-flip-hint">Gira ↺</span>
               </div>
 
@@ -505,7 +504,7 @@ document.querySelector('#app').innerHTML = `
               <ul class="vo-back-points">
                 <li>Fonética natural y oído real desde cero</li>
                 <li>Cultura francófona, cine y actualidad</li>
-                <li>Preparación oficial DELF &amp; DALF</li>
+                <li>Objetivos de examen sujetos a disponibilidad</li>
               </ul>
 
               <div class="vo-back-cta-pair">
@@ -525,7 +524,7 @@ document.querySelector('#app').innerHTML = `
             <div class="vo-typo-lang-face vo-typo-front">
               <span class="vo-typo-watermark" aria-hidden="true">中文</span>
               <div class="vo-typo-top-row">
-                <span class="vo-typo-level-pill">HSK 1 A 6</span>
+                <span class="vo-typo-level-pill">Nivel inicial</span>
                 <span class="vo-typo-flip-hint">Gira ↺</span>
               </div>
 
@@ -556,7 +555,7 @@ document.querySelector('#app').innerHTML = `
               <ul class="vo-back-points">
                 <li>Comprensión fonética (pinyin) y tonos vivos</li>
                 <li>Protocolo cultural y negocios con Asia</li>
-                <li>Preparación estratégica para exámenes oficiales (HSK 1 a 6)</li>
+                <li>Introducción al idioma y a su contexto cultural</li>
               </ul>
 
               <div class="vo-back-cta-pair">

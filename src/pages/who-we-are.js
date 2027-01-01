@@ -93,12 +93,11 @@ document.querySelector('#app').innerHTML = `
               id="intro-video"
               class="intro-video-player"
               playsinline
-              preload="auto"
+              preload="none"
               aria-label="Video de presentación: Experiencia Vera Orbis"
             >
               <source src="/videos/vera-orbis-intro-web.mp4" type="video/mp4" />
-              <source src="/videos/vera-orbis-intro.mov" type="video/quicktime" />
-              Tu navegador no soporta la reproducción directa del video. Puedes <a href="/videos/vera-orbis-intro.mov" download>descargar el archivo aquí</a>.
+              Tu navegador no soporta la reproducción directa del video. Puedes <a href="/videos/vera-orbis-intro-web.mp4" download>descargar el archivo aquí</a>.
             </video>
 
             <!-- Portada interactiva / Overlay de reproducción -->

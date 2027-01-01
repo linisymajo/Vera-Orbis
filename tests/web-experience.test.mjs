@@ -89,11 +89,11 @@ test('Web Experience & Conversion Agent — Who We Are (/who-we-are): Video, Lin
   assert.match(whoJs, /Unimos personas/)
 
   // 2. Video stage referencing verified MOV file
-  assert.ok(existsSync('public/videos/vera-orbis-intro.mov'), 'Original MOV video file must exist on disk')
+  assert.ok(existsSync('media/source/vera-orbis-intro.mov'), 'Source MOV must remain archived outside the public deployment')
   assert.match(whoJs, /id="intro-video"/)
   assert.match(whoJs, /id="intro-video-frame"/)
   assert.match(whoJs, /id="intro-video-overlay"/)
-  assert.match(whoJs, /src="\/videos\/vera-orbis-intro\.mov"/)
+  assert.match(whoJs, /src="\/videos\/vera-orbis-intro-web\.mp4"/)
 
   // 3. Lina Celedón: confirmed Founder & Director, real photo space (no AI face substitute)
   assert.match(whoJs, /Lina Celedón/)
@@ -235,9 +235,10 @@ test('Web Experience & Conversion Agent — Conversion Modals & Lead Capture Int
   assert.match(modalsJs, /id="corp-company"/)
   assert.match(modalsJs, /id="corp-email"/)
 
-  // 4. saveInquiry and Sales Engine integration
-  assert.match(modalsJs, /function saveInquiry/)
-  assert.match(modalsJs, /\/api\/sales-engine\/prospects/)
+  // 4. No fake acknowledgement or local persistence of inquiries
+  assert.match(modalsJs, /contactWhatsAppUrl/)
+  assert.doesNotMatch(modalsJs, /vo_inquiries|saveInquiry|\/api\/sales-engine/)
+  assert.match(modalsJs, /Aún no hemos recibido tus datos/)
 
   // 5. Zero emojis in conversionModals.js
   assert.ok(!emojiRegex.test(modalsJs), 'conversionModals.js must contain zero emojis')

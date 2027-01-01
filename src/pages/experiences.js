@@ -102,7 +102,7 @@ document.querySelector('#app').innerHTML = `
 
           <!-- Propuesta 2: Programas Corporativos B2B -->
           <div class="proposal-card card-b2b-highlight format-card format-mandarin-b2b">
-            <div class="proposal-badge-status status-available">DISPONIBLE AHORA</div>
+            <div class="proposal-badge-status status-available status-in-preparation">EN PREPARACIÓN</div>
             <h3>Programas Corporativos B2B</h3>
             <p>
               Capacitación de equipos en Mandarín Comercial &amp; Protocolo, COMERCIO EXTERIOR &amp; ASIA, e inglés de negocios. Diagnóstico de competencias para colaboradores y líderes.
@@ -120,7 +120,7 @@ document.querySelector('#app').innerHTML = `
             <div class="proposal-badge-status status-available">DISPONIBLE AHORA</div>
             <h3>Carta Living Connections</h3>
             <p>
-              Publicación editorial semanal con recomendaciones culturales, libros, expresiones auténticas y reflexiones sobre el aprendizaje de idiomas.
+              Próxima publicación editorial con recomendaciones culturales, libros, expresiones auténticas y reflexiones sobre el aprendizaje de idiomas.
             </p>
             <ul class="proposal-perks">
               <li>Curaduría académica semanal.</li>

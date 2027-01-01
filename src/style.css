@@ -6712,3 +6712,5 @@ button {
     transform: none !important;
   }
 }
+
+.status-in-preparation { background: rgba(255, 200, 61, .2); color: #785609; }

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /platform.html
+Disallow: /teacher.html
+Disallow: /architect/
+Disallow: /onboarding.html
+Disallow: /reset-password.html
+Sitemap: https://veraorbis.studio/sitemap.xml

@@ -1,6 +1,8 @@
+import { contactWhatsAppUrl, isContactEmail, isContactPhone, selectedOptionLabel } from '../lib/contactHandoff.js'
+
 /**
  * Componente modular de Modales de Conversión (B2C, B2B y Orientador Interactivo)
- * Se sincroniza con localStorage y envía prospectos al Sales Engine.
+ * Prepara solicitudes de contacto; WhatsApp solo se abre por acción explícita del visitante.
  */
 
 export function renderConversionModals() {
@@ -199,17 +201,17 @@ export function renderConversionModals() {
 
           <div class="conv-form-group">
             <label for="orient-name" class="conv-label">Nombre y apellido *</label>
-            <input type="text" id="orient-name" class="conv-input" placeholder="Ej. Camila Morales" required autocomplete="name" />
+            <input type="text" id="orient-name" maxlength="120" class="conv-input" placeholder="Ej. Camila Morales" required autocomplete="name" />
           </div>
 
           <div class="conv-form-row">
             <div class="conv-form-group">
-              <label for="orient-email" class="conv-label">Correo electrónico *</label>
-              <input type="email" id="orient-email" class="conv-input" placeholder="camila@ejemplo.com" required autocomplete="email" />
+              <label for="orient-email" class="conv-label">Correo electrónico (opcional)</label>
+              <input type="email" id="orient-email" maxlength="254" class="conv-input" placeholder="camila@ejemplo.com" autocomplete="email" />
             </div>
             <div class="conv-form-group">
-              <label for="orient-phone" class="conv-label">WhatsApp o teléfono *</label>
-              <input type="tel" id="orient-phone" class="conv-input" placeholder="+57 300 123 4567" required autocomplete="tel" />
+              <label for="orient-phone" class="conv-label">Otro teléfono (opcional)</label>
+              <input type="tel" id="orient-phone" maxlength="30" class="conv-input" placeholder="+57 300 123 4567" autocomplete="tel" />
             </div>
           </div>
 
@@ -248,20 +250,20 @@ export function renderConversionModals() {
 
           <div class="conv-form-group">
             <label for="orient-notes" class="conv-label">¿Algo que te gustaría contarnos antes de hablar?</label>
-            <textarea id="orient-notes" class="conv-textarea" rows="2" placeholder="Ej. He estudiado antes pero me cuesta hablar, o viajo en 6 meses..."></textarea>
+            <textarea id="orient-notes" maxlength="500" class="conv-textarea" rows="2" placeholder="Ej. He estudiado antes pero me cuesta hablar, o viajo en 6 meses..."></textarea>
           </div>
 
-          <div class="conv-error-msg" id="orient-error-msg" hidden>
-            Por favor completa los campos obligatorios marcados con asterisco (*).
+          <div class="conv-error-msg" role="alert" id="orient-error-msg" hidden>
+            Completa los campos obligatorios (*) y verifica el correo o teléfono si los incluiste.
           </div>
 
           <button type="submit" class="conv-submit-btn" id="orient-submit">
-            <span class="btn-text">Confirmar y solicitar sesión</span>
+            <span class="btn-text">Preparar solicitud por WhatsApp</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
 
           <p class="conv-privacy-hint">
-            Respetamos tu privacidad. Tus datos se usan únicamente para coordinar tu orientación académica.
+            Tus datos no se guardan en esta página. Podrás revisar el mensaje y enviarlo por WhatsApp; no se agendará ninguna cita hasta que confirmemos contigo.
           </p>
 
         </form>
@@ -271,17 +273,17 @@ export function renderConversionModals() {
           <div class="conv-success-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h4>¡Solicitud recibida con éxito!</h4>
+          <h4>Tu mensaje está listo</h4>
           <p>
-            Te contactaremos vía WhatsApp o correo en un plazo máximo de 24 horas hábiles para confirmar el día y hora exactos de tu llamada.
+            Abre WhatsApp y pulsa Enviar allí para que podamos recibir tu solicitud. El horario se confirma después por conversación.
           </p>
           <div class="conv-success-actions">
-            <a href="https://wa.me/573123035708?text=Hola%20Vera%20Orbis.%20Acabo%20de%20agendar%20mi%20sesi%C3%B3n%20de%20orientaci%C3%B3n." class="conv-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <a id="orient-whatsapp-link" href="https://wa.me/573123035708" class="conv-btn-whatsapp" target="_blank" rel="noopener noreferrer">
               <span>Escribir ahora por WhatsApp</span>
               <span aria-hidden="true">→</span>
             </a>
             <button type="button" class="btn-success-reset" id="orient-close-after-success">
-              Cerrar ventana
+              Editar datos
             </button>
           </div>
         </div>
@@ -315,22 +317,22 @@ export function renderConversionModals() {
           <div class="conv-form-row">
             <div class="conv-form-group">
               <label for="corp-company" class="conv-label">Empresa u Organización *</label>
-              <input type="text" id="corp-company" class="conv-input" placeholder="Ej. Globant, Terpel, Startup..." required />
+              <input type="text" id="corp-company" maxlength="120" class="conv-input" placeholder="Ej. Globant, Terpel, Startup..." required />
             </div>
             <div class="conv-form-group">
               <label for="corp-name" class="conv-label">Tu nombre y cargo *</label>
-              <input type="text" id="corp-name" class="conv-input" placeholder="Ej. Mateo Gómez · People Lead" required />
+              <input type="text" id="corp-name" maxlength="120" class="conv-input" placeholder="Ej. Mateo Gómez · People Lead" required />
             </div>
           </div>
 
           <div class="conv-form-row">
             <div class="conv-form-group">
-              <label for="corp-email" class="conv-label">Correo corporativo *</label>
-              <input type="email" id="corp-email" class="conv-input" placeholder="mateo@empresa.com" required autocomplete="email" />
+              <label for="corp-email" class="conv-label">Correo corporativo (opcional)</label>
+              <input type="email" id="corp-email" maxlength="254" class="conv-input" placeholder="mateo@empresa.com" autocomplete="email" />
             </div>
             <div class="conv-form-group">
-              <label for="corp-phone" class="conv-label">Teléfono o WhatsApp corporativo *</label>
-              <input type="tel" id="corp-phone" class="conv-input" placeholder="+57 310 987 6543" required autocomplete="tel" />
+              <label for="corp-phone" class="conv-label">Otro teléfono corporativo (opcional)</label>
+              <input type="tel" id="corp-phone" maxlength="30" class="conv-input" placeholder="+57 310 987 6543" autocomplete="tel" />
             </div>
           </div>
 
@@ -357,20 +359,20 @@ export function renderConversionModals() {
 
           <div class="conv-form-group">
             <label for="corp-needs" class="conv-label">Cuéntanos sobre las necesidades comunicativas de tu equipo</label>
-            <textarea id="corp-needs" class="conv-textarea" rows="2" placeholder="Ej. Necesitamos que los líderes negocien directamente en inglés o mandarín sin traductores..."></textarea>
+            <textarea id="corp-needs" maxlength="500" class="conv-textarea" rows="2" placeholder="Ej. Necesitamos que los líderes negocien directamente en inglés o mandarín sin traductores..."></textarea>
           </div>
 
-          <div class="conv-error-msg" id="corp-error-msg" hidden>
-            Por favor completa los campos obligatorios marcados con asterisco (*).
+          <div class="conv-error-msg" role="alert" id="corp-error-msg" hidden>
+            Completa los campos obligatorios (*) y verifica el correo o teléfono si los incluiste.
           </div>
 
           <button type="submit" class="conv-submit-btn" id="corp-submit">
-            <span class="btn-text">Pedir propuesta personalizada</span>
+            <span class="btn-text">Preparar propuesta por WhatsApp</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
 
           <p class="conv-privacy-hint">
-            Confidencialidad garantizada. Responderemos con una propuesta formal en menos de 24 horas laborables.
+            Podrás revisar y enviar tu mensaje por WhatsApp. Evita incluir datos confidenciales de tu equipo.
           </p>
 
         </form>
@@ -380,17 +382,17 @@ export function renderConversionModals() {
           <div class="conv-success-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h4>¡Propuesta corporativa solicitada!</h4>
+          <h4>Tu solicitud está lista</h4>
           <p>
-            Nuestro equipo de consultoría empresarial revisará los datos y se comunicará contigo para presentarte un diagnóstico y presupuesto adaptado.
+            Abre WhatsApp, revisa tu mensaje y envíalo para solicitar la propuesta. Aún no hemos recibido tus datos.
           </p>
           <div class="conv-success-actions">
-            <a href="https://wa.me/573123035708?text=Hola%20Vera%20Orbis.%20Acabo%20de%20solicitar%20una%20propuesta%20corporativa%20B2B." class="conv-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <a id="corp-whatsapp-link" href="https://wa.me/573123035708" class="conv-btn-whatsapp" target="_blank" rel="noopener noreferrer">
               <span>Hablar con consultor por WhatsApp</span>
               <span aria-hidden="true">→</span>
             </a>
             <button type="button" class="btn-success-reset" id="corp-close-after-success">
-              Cerrar ventana
+              Editar datos
             </button>
           </div>
         </div>
@@ -400,62 +402,6 @@ export function renderConversionModals() {
     </div>
   </div>
   `
-}
-
-/**
- * Guarda el prospecto en localStorage y se conecta al Sales Engine.
- */
-function saveInquiry(inquiryData) {
-  try {
-    const inquiries = JSON.parse(localStorage.getItem('vo_inquiries') || '[]')
-    const item = {
-      id: 'inq_' + Date.now(),
-      created_at: new Date().toISOString(),
-      ...inquiryData
-    }
-    inquiries.unshift(item)
-    localStorage.setItem('vo_inquiries', JSON.stringify(inquiries.slice(0, 100)))
-
-    // Sincronizar con el Vera Revenue Engine (CRM, scoring y agendamiento)
-    if (typeof fetch !== 'undefined') {
-      const isB2B = Boolean(item.type && item.type.includes('b2b'))
-      const prospectName = item.name || item.contact_name || item.company || 'Interesado Web'
-      const payload = {
-        name: prospectName,
-        email: item.email || null,
-        phone: item.phone || null,
-        organization: item.company || (isB2B ? prospectName : ''),
-        language: item.language || item.data?.lang || 'english',
-        goal: item.goal || item.data?.goal || item.recommended_route || '',
-        preferred_time: item.preferred_time || '',
-        notes: item.notes || item.needs || item.recommended_route || '',
-        team_size: item.team_size || '',
-        type: item.type || 'b2c_orientation',
-        source: 'Website Inbound Form',
-        source_url: typeof window !== 'undefined' ? window.location.href : 'https://veraorbis.studio/contact/',
-        data_origin: 'live',
-        is_demo: false
-      }
-
-      // Endpoint dedicado de conversión directa en el Revenue Engine
-      fetch('/api/sales-engine/inbound-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(() => {
-        // Fallback a /prospects
-        fetch('/api/sales-engine/prospects', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ...payload,
-            notes: typeof payload.notes === 'string' ? payload.notes : JSON.stringify(item),
-            evidence: `Inquiry submitted via veraorbis.com modal (${item.type || 'web'}).`
-          })
-        }).catch(() => {})
-      })
-    }
-  } catch (_) {}
 }
 
 /**
@@ -470,6 +416,23 @@ export function initConversionModals() {
 
   // 3. Modal Corporativo B2B
   initCorporateModalLogic()
+}
+
+function bindModalKeyboard(modal, closeModal) {
+  modal.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeModal()
+      return
+    }
+    if (event.key !== 'Tab') return
+    const focusable = [...modal.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')]
+      .filter(element => !element.disabled && !element.closest('[hidden], [inert]') && element.getClientRects().length)
+    if (!focusable.length) return
+    const first = focusable[0], last = focusable.at(-1)
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+    if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+  })
 }
 
 function initPathfinderModalLogic() {
@@ -492,20 +455,28 @@ function initPathfinderModalLogic() {
   const recBadge = document.querySelector('#pathfinder-rec-badge')
   const recDesc = document.querySelector('#pathfinder-rec-desc')
 
+  let previousFocus, hideTimer
   const openModal = () => {
+    clearTimeout(hideTimer)
+    previousFocus = document.activeElement
     modal.removeAttribute('hidden')
     modal.classList.add('is-active')
     document.body.classList.add('modal-open')
+    closeBtn?.focus()
   }
 
   const closeModal = () => {
     modal.classList.remove('is-active')
+    modal.querySelectorAll('a[id$="-whatsapp-link"]').forEach(link => { link.href = 'https://wa.me/573123035708' })
     document.body.classList.remove('modal-open')
-    setTimeout(() => {
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => {
       modal.setAttribute('hidden', '')
+      if (previousFocus?.isConnected && !document.querySelector('.conv-modal-container.is-active')) previousFocus.focus({ preventScroll: true })
     }, 280)
   }
 
+  bindModalKeyboard(modal, closeModal)
   closeBtn?.addEventListener('click', closeModal)
   backdrop?.addEventListener('click', closeModal)
 
@@ -559,7 +530,7 @@ function initPathfinderModalLogic() {
         } else if (userChoices.goal === 'examen') {
           title = 'Preparación Estratégica para Examen Oficial'
           badge = 'ENTRENAMIENTO EXÁMENES OFICIALES'
-          desc = 'Entrenamiento riguroso de habilidades comunicativas para que alcances el puntaje o banda que necesitas al presentar tus pruebas ante las entidades oficiales (DELF, DALF, HSK, IELTS, TOEFL).'
+          desc = 'Podemos revisar tus objetivos de examen, nivel de partida y disponibilidad para proponerte una ruta realista, sin garantizar puntajes o certificaciones.'
         } else if (userChoices.mode === 'lider') {
           title = 'Aceleración Ejecutiva 1 a 1 para Líderes'
           badge = 'LIDERAZGO Y NEGOCIOS'
@@ -570,11 +541,7 @@ function initPathfinderModalLogic() {
         if (recBadge) recBadge.textContent = badge
         if (recDesc) recDesc.textContent = desc
 
-        saveInquiry({
-          type: 'pathfinder_completed',
-          data: userChoices,
-          recommended_route: title
-        })
+
       }
     })
   })
@@ -582,14 +549,15 @@ function initPathfinderModalLogic() {
   actionBookBtn?.addEventListener('click', () => {
     closeModal()
     setTimeout(() => {
-      if (userChoices.mode === 'equipo') {
+      if (userChoices.mode === 'equipo' || userChoices.goal === 'negocios_asia') {
         window.__voOpenCorporateModal?.({
-          lang: userChoices.lang === 'mandarin' ? 'mandarin_b2b' : 'ingles_b2b',
+          lang: ({ mandarin: 'mandarin_b2b', frances: 'frances_b2b', ingles: 'ingles_b2b', multiple: 'mixto' })[userChoices.lang] || 'mixto',
           notes: 'Ruta orientador: ' + (recTitle?.textContent || '')
         })
       } else {
         window.__voOpenOrientationModal?.({
           lang: userChoices.lang,
+          goal: ({ conversacion: 'fluidez', trabajo: 'trabajo', viaje: 'viaje', examen: 'examen', inicio: 'inicio' })[userChoices.goal],
           notes: 'Ruta orientador: ' + (recTitle?.textContent || '')
         })
       }
@@ -611,10 +579,14 @@ function initOrientationModalLogic() {
 
   if (!modal || !form) return
 
+  let previousFocus, hideTimer
   const openModal = (options = {}) => {
+    clearTimeout(hideTimer)
+    previousFocus = document.activeElement
     if (options.lang && langSelect) {
       langSelect.value = options.lang
     }
+    if (options.goal) document.querySelector('#orient-goal').value = options.goal
     if (options.notes && notesField && !notesField.value) {
       notesField.value = options.notes
     }
@@ -630,15 +602,23 @@ function initOrientationModalLogic() {
 
   const closeModal = () => {
     modal.classList.remove('is-active')
+    modal.querySelectorAll('a[id$="-whatsapp-link"]').forEach(link => { link.href = 'https://wa.me/573123035708' })
     document.body.classList.remove('modal-open')
-    setTimeout(() => {
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => {
       modal.setAttribute('hidden', '')
+      if (previousFocus?.isConnected && !document.querySelector('.conv-modal-container.is-active')) previousFocus.focus({ preventScroll: true })
     }, 280)
   }
 
+  bindModalKeyboard(modal, closeModal)
   closeBtn?.addEventListener('click', closeModal)
   backdrop?.addEventListener('click', closeModal)
-  closeSuccessBtn?.addEventListener('click', closeModal)
+  closeSuccessBtn?.addEventListener('click', () => {
+    successBox.hidden = true
+    form.hidden = false
+    form.querySelector('input')?.focus()
+  })
 
   form.addEventListener('submit', (e) => {
     e.preventDefault()
@@ -647,42 +627,26 @@ function initOrientationModalLogic() {
     const phone = document.querySelector('#orient-phone')?.value.trim()
     const lang = document.querySelector('#orient-lang')?.value
     const goal = document.querySelector('#orient-goal')?.value
-    const time = document.querySelector('#orient-time')?.value
     const notes = notesField?.value.trim()
     const errorMsg = document.querySelector('#orient-error-msg')
 
-    if (!name || !email || !phone || !lang || !goal) {
+    if (!name || !lang || !goal || (email && !isContactEmail(email)) || !isContactPhone(phone)) {
       if (errorMsg) errorMsg.hidden = false
       return
     }
-
     if (errorMsg) errorMsg.hidden = true
 
-    const submitBtn = document.querySelector('#orient-submit')
-    if (submitBtn) {
-      submitBtn.disabled = true
-      submitBtn.classList.add('is-submitting')
-    }
-
-    saveInquiry({
-      type: 'b2c_orientation',
-      name,
-      email,
-      phone,
-      language: lang,
-      goal,
-      preferred_time: time,
+    const link = document.querySelector('#orient-whatsapp-link')
+    link.href = contactWhatsAppUrl('orientation', {
+      name, email, phone,
+      language: selectedOptionLabel(document.querySelector('#orient-lang')),
+      goal: selectedOptionLabel(document.querySelector('#orient-goal')),
+      time: selectedOptionLabel(document.querySelector('#orient-time')),
       notes
     })
-
-    setTimeout(() => {
-      if (submitBtn) {
-        submitBtn.disabled = false
-        submitBtn.classList.remove('is-submitting')
-      }
-      form.hidden = true
-      if (successBox) successBox.hidden = false
-    }, 600)
+    form.hidden = true
+    successBox.hidden = false
+    link.focus()
   })
 
   window.__voOpenOrientationModal = openModal
@@ -700,7 +664,10 @@ function initCorporateModalLogic() {
 
   if (!modal || !form) return
 
+  let previousFocus, hideTimer
   const openModal = (options = {}) => {
+    clearTimeout(hideTimer)
+    previousFocus = document.activeElement
     if (options.lang && langSelect) {
       langSelect.value = options.lang
     }
@@ -719,15 +686,23 @@ function initCorporateModalLogic() {
 
   const closeModal = () => {
     modal.classList.remove('is-active')
+    modal.querySelectorAll('a[id$="-whatsapp-link"]').forEach(link => { link.href = 'https://wa.me/573123035708' })
     document.body.classList.remove('modal-open')
-    setTimeout(() => {
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => {
       modal.setAttribute('hidden', '')
+      if (previousFocus?.isConnected && !document.querySelector('.conv-modal-container.is-active')) previousFocus.focus({ preventScroll: true })
     }, 280)
   }
 
+  bindModalKeyboard(modal, closeModal)
   closeBtn?.addEventListener('click', closeModal)
   backdrop?.addEventListener('click', closeModal)
-  closeSuccessBtn?.addEventListener('click', closeModal)
+  closeSuccessBtn?.addEventListener('click', () => {
+    successBox.hidden = true
+    form.hidden = false
+    form.querySelector('input')?.focus()
+  })
 
   form.addEventListener('submit', (e) => {
     e.preventDefault()
@@ -735,43 +710,25 @@ function initCorporateModalLogic() {
     const name = document.querySelector('#corp-name')?.value.trim()
     const email = document.querySelector('#corp-email')?.value.trim()
     const phone = document.querySelector('#corp-phone')?.value.trim()
-    const teamSize = document.querySelector('#corp-team-size')?.value
-    const lang = document.querySelector('#corp-lang')?.value
     const needs = notesField?.value.trim()
     const errorMsg = document.querySelector('#corp-error-msg')
 
-    if (!company || !name || !email || !phone) {
+    if (!company || !name || (email && !isContactEmail(email)) || !isContactPhone(phone)) {
       if (errorMsg) errorMsg.hidden = false
       return
     }
-
     if (errorMsg) errorMsg.hidden = true
 
-    const submitBtn = document.querySelector('#corp-submit')
-    if (submitBtn) {
-      submitBtn.disabled = true
-      submitBtn.classList.add('is-submitting')
-    }
-
-    saveInquiry({
-      type: 'b2b_proposal',
-      company,
-      contact_name: name,
-      email,
-      phone,
-      team_size: teamSize,
-      language: lang,
-      needs
+    const link = document.querySelector('#corp-whatsapp-link')
+    link.href = contactWhatsAppUrl('corporate', {
+      company, name, email, phone,
+      teamSize: selectedOptionLabel(document.querySelector('#corp-team-size')),
+      language: selectedOptionLabel(document.querySelector('#corp-lang')),
+      notes: needs
     })
-
-    setTimeout(() => {
-      if (submitBtn) {
-        submitBtn.disabled = false
-        submitBtn.classList.remove('is-submitting')
-      }
-      form.hidden = true
-      if (successBox) successBox.hidden = false
-    }, 600)
+    form.hidden = true
+    successBox.hidden = false
+    link.focus()
   })
 
   window.__voOpenCorporateModal = openModal

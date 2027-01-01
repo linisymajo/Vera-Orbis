@@ -1,3 +1,4 @@
+import { contactWhatsAppUrl, isContactEmail } from '../lib/contactHandoff.js'
 import '../style.css'
 import { renderSiteNav, initSiteNav } from '../components/siteNav.js'
 import { renderSiteFooter } from '../components/siteFooter.js'
@@ -37,7 +38,7 @@ document.querySelector('#app').innerHTML = `
               <span class="conversion-path-badge badge-path-quiz">3 PREGUNTAS</span>
               <h3 class="conversion-path-title">Orientador interactivo</h3>
               <p class="conversion-path-desc">
-                Cuestionario breve y dinámico para descubrir tu formato ideal según tus objetivos y tiempos disponibles.
+                Cuestionario breve y dinámico para descubrir tu formato ideal según tu objetivo, idioma y modalidad.
               </p>
             </div>
             <button type="button" class="conversion-path-cta cta-purple" id="start-pathfinder-btn" aria-haspopup="dialog">
@@ -52,7 +53,7 @@ document.querySelector('#app').innerHTML = `
               <span class="conversion-path-badge badge-path-b2c">1 A 1 PERSONAS</span>
               <h3 class="conversion-path-title">Llamada de orientación</h3>
               <p class="conversion-path-desc">
-                Sesión de 15 minutos sin costo para evaluar tu nivel, resolver tus dudas y planificar tus sesiones formativas.
+                Solicita una orientación de 15 minutos sin costo. Consulta tu nivel, modalidades y tarifas vigentes de 2027 antes de elegir un paquete.
               </p>
             </div>
             <button type="button" class="conversion-path-cta cta-turquoise" id="start-journey-btn" aria-haspopup="dialog">
@@ -115,7 +116,7 @@ document.querySelector('#app').innerHTML = `
           <div class="contact-detail-divider" aria-hidden="true"></div>
           <div class="contact-detail-item">
             <span class="detail-label">COMUNIDAD GLOBAL</span>
-            <strong>Estudiantes en América, Europa y Asia</strong>
+            <strong>Clases virtuales según disponibilidad</strong>
             <small>Plataforma digital activa 24/7</small>
           </div>
         </div>
@@ -131,12 +132,12 @@ document.querySelector('#app').innerHTML = `
           <div class="newsletter-grid">
             <div class="newsletter-left">
               <div class="newsletter-meta">
-                <span class="meta-tag">PUBLICACIÓN SEMANAL</span>
-                <span class="meta-edition">CADA JUEVES</span>
+                <span class="meta-tag">PRÓXIMA PUBLICACIÓN</span>
+                <span class="meta-edition">EN PREPARACIÓN</span>
               </div>
               <h3 class="newsletter-title">Carta Living Connections</h3>
               <p class="newsletter-desc">
-                Una reflexión breve, tres expresiones auténticas en inglés, francés y mandarín, y una recomendación cultural directa a tu bandeja de entrada.
+                Estamos preparando una carta con expresiones auténticas y recomendaciones culturales. Solicita información para enterarte cuando esté disponible.
               </p>
             </div>
 
@@ -147,7 +148,7 @@ document.querySelector('#app').innerHTML = `
                   <div class="input-wrap">
                     <input
                       type="email"
-                      id="newsletter-email"
+                      id="newsletter-email" maxlength="254"
                       name="email"
                       class="newsletter-input"
                       placeholder="tu.correo@ejemplo.com"
@@ -155,30 +156,31 @@ document.querySelector('#app').innerHTML = `
                       autocomplete="email"
                     />
                   </div>
-                  <span class="input-error-msg" id="newsletter-error" hidden>Por favor ingresa un correo válido.</span>
+                  <span class="input-error-msg" id="newsletter-error" role="alert" hidden>Por favor ingresa un correo válido.</span>
                 </div>
 
                 <button type="submit" class="newsletter-submit-btn" id="newsletter-submit-btn">
-                  <span class="btn-text">Quiero suscribirme</span>
+                  <span class="btn-text">Solicitar aviso por WhatsApp</span>
                   <span class="btn-arrow" aria-hidden="true">→</span>
                 </button>
 
                 <p class="form-privacy-note">
-                  Sin spam. Puedes cancelar tu suscripción con un solo clic cuando quieras.
+                  Te llevaremos a WhatsApp para que envíes tu solicitud. No se registra una suscripción automática.
                 </p>
               </form>
 
               <!-- Estado de confirmación humano -->
               <div class="newsletter-success-state" id="newsletter-success" hidden>
-                <h4>¡Qué bueno tenerte aquí!</h4>
+                <h4>Tu mensaje está listo</h4>
                 <p>
-                  Ya registramos tu correo. Cada jueves recibirás nuestra carta semanal para seguir aprendiendo juntos.
+                  Envía tu mensaje por WhatsApp para solicitar información sobre el lanzamiento. Tu correo todavía no está registrado.
                 </p>
                 <div class="success-quote">
                   <em>«Language is culture in motion. Gracias por acompañarnos.»</em>
                 </div>
+                <a id="newsletter-whatsapp-link" class="newsletter-submit-btn" href="https://wa.me/573123035708" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
                 <button type="button" class="btn-success-reset" id="newsletter-reset-btn">
-                  Suscribir otro correo
+                  Editar correo
                 </button>
               </div>
             </div>
@@ -207,7 +209,7 @@ if (newsletterForm && newsletterInput) {
   newsletterForm.addEventListener('submit', (e) => {
     e.preventDefault()
     const val = newsletterInput.value.trim()
-    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
+    const isValid = isContactEmail(val)
 
     if (!isValid) {
       if (newsletterError) newsletterError.hidden = false
@@ -216,21 +218,17 @@ if (newsletterForm && newsletterInput) {
     }
 
     if (newsletterError) newsletterError.hidden = true
-    try {
-      const subs = JSON.parse(localStorage.getItem('vo_newsletter_subscribers') || '[]')
-      if (!subs.includes(val)) {
-        subs.push(val)
-        localStorage.setItem('vo_newsletter_subscribers', JSON.stringify(subs))
-      }
-    } catch (_) {}
-
+    const link = document.querySelector('#newsletter-whatsapp-link')
+    link.href = contactWhatsAppUrl('newsletter', { email: val })
     newsletterForm.hidden = true
-    if (newsletterSuccess) newsletterSuccess.hidden = false
+    newsletterSuccess.hidden = false
+    link.focus()
   })
 
   newsletterResetBtn?.addEventListener('click', () => {
-    newsletterInput.value = ''
+    document.querySelector('#newsletter-whatsapp-link').href = 'https://wa.me/573123035708'
     newsletterForm.hidden = false
+    newsletterInput.focus()
     if (newsletterSuccess) newsletterSuccess.hidden = true
   })
 }

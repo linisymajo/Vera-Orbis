@@ -1,0 +1,27 @@
+name: Verify Vera website and finance presentation
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Website and payment-presentation tests
+        run: node --test tests/web-experience.test.mjs tests/contact-handoff.test.mjs tests/payment-summary-privacy.test.mjs
+      - name: Install isolated browser
+        run: npx playwright install --with-deps chromium --only-shell
+      - name: Desktop, mobile and contact handoff
+        run: node tests/public-site.browser.mjs

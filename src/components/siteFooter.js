@@ -69,7 +69,7 @@ export function renderSiteFooter() {
       </div>
 
       <div class="footer-copy">
-        © 2026 VERA ORBIS. TODOS LOS DERECHOS RESERVADOS.
+        © ${new Date().getFullYear()} VERA ORBIS. TODOS LOS DERECHOS RESERVADOS.
       </div>
     </div>
 
