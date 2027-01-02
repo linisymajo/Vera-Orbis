@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import {readFile} from 'node:fs/promises'
 import { createServer } from 'vite'
 import { course,demoLesson } from '../src/data/veraChange.js'
 const port=5271,url='http://127.0.0.1:'+port
@@ -20,7 +21,11 @@ try{
    if(req.method()==='OPTIONS')return json({})
    if(target.pathname==='/auth/v1/user')return json(u)
    const table=target.pathname.split('/').at(-1)
-   if(table==='digital_courses')return json([{title:course.title,price_cop:99900,access_days:90}])
+   if(table==='digital_audio'){
+      assert.equal(authorized,true)
+      return json([{mp3_base64:(await readFile(new URL('../public/audio/vera-change/demo/phrase-1.mp3',import.meta.url))).toString('base64')}])
+    }
+    if(table==='digital_courses')return json([{title:course.title,price_cop:99900,access_days:90}])
    if(table==='digital_entitlements')return json(authorized?[{course_slug:course.slug,expires_at:'2027-04-01T00:00:00Z'}]:[])
    if(table==='digital_lessons'){privateRequests++;return json(authorized?sample:[])}
    if(table==='digital_journal'){if(req.method()==='POST'){const p=req.postDataJSON();entries=entries.filter(x=>x.day_number!==p.day_number).concat(p);return json(p)}return json(entries)}
@@ -39,9 +44,19 @@ try{
  }
  await page.waitForFunction(()=>/99[.,]900/.test(document.querySelector('#vc-price')?.textContent||''),{},{timeout:10000})
  await page.goto(url+'/digital/change/?demo=1')
+ // Test the MP3 playback in a browser with no usable local English voice.
+ await page.evaluate(()=>{Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true})})
+ await page.locator('[data-phrase-audio]').click()
+ await page.waitForFunction(()=>{const a=document.querySelector('audio.vc-lesson-audio');return a&&a.currentTime>0&&!a.paused&&a.duration>0},{},{timeout:10000})
  await page.locator('[data-flip]').click()
  assert.match(await page.locator('[data-flip]').textContent(),/ESPAÑOL/)
  await page.locator('.vc-tabs [data-tab="listen"]').click()
+ await page.locator('[data-rate="0.75"]').click()
+ await page.waitForFunction(()=>{const a=document.querySelector('audio.vc-lesson-audio');return a&&a.currentTime>0&&!a.paused&&a.playbackRate===0.75},{},{timeout:10000})
+ await page.locator('[data-stop]').click()
+ assert.equal(await page.locator('audio.vc-lesson-audio').count(),0)
+ await page.locator('[data-read-audio]').click()
+ await page.waitForFunction(()=>document.querySelector('audio.vc-lesson-audio')?.currentTime>0,{},{timeout:10000})
  await page.locator('[data-transcript]').click()
  assert.equal(await page.locator('.vc-dialogue').isVisible(),true)
  async function finish(){
@@ -68,6 +83,8 @@ try{
  await page.locator('[data-retry]').click()
  await page.getByRole('heading',{name:'Synthetic mission 1'}).waitFor()
  assert.equal(await page.locator('.vc-day').count(),30)
+ await page.locator('[data-phrase-audio]').click()
+ await page.waitForFunction(()=>{const a=document.querySelector('audio.vc-lesson-audio');return a&&a.src.startsWith('blob:')&&a.currentTime>0},{},{timeout:10000})
  await finish()
  await page.getByText('¡Misión completada! Progreso guardado.').waitFor()
  assert.equal(saved[0].completed,true)
