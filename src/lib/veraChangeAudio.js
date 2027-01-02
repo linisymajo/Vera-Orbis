@@ -2,8 +2,8 @@
 // Paid audio is fetched one clip at a time under the same entitlement RLS as lessons.
 export async function audioSource(client,slug,day,key){
  if(!/^(?:phrase-[1-8]|dialogue|reading|role-[1-3])$/.test(key))throw Error('Audio desconocido')
- if(day===0)return {url:'/audio/vera-change/demo/'+key+'.mp3',revoke:()=>{}}
- const {data,error}=await client.from('digital_audio').select('mp3_base64').eq('course_slug',slug).eq('day_number',day).eq('clip_key',key).maybeSingle()
+ if(day===0)return {url:'/audio/vera-change/demo/'+key+'.mp3?v=natural-2027-01',revoke:()=>{}}
+ const {data,error}=await client.from('digital_audio_natural').select('mp3_base64').eq('course_slug',slug).eq('day_number',day).eq('clip_key',key).maybeSingle()
  if(error||!data?.mp3_base64)throw Error('No se pudo cargar el audio')
  const binary=atob(data.mp3_base64)
  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0))
@@ -33,7 +33,7 @@ export function createCoursePlayer(client,slug){
   audio.addEventListener('error',()=>update('No se pudo reproducir. Vuelve a pulsar el botón para reintentar.'))
   try{
    // The public source is synchronous so the first play stays inside the click gesture.
-   const source=day===0?{url:'/audio/vera-change/demo/'+key+'.mp3',revoke:()=>{}}:await audioSource(client,slug,day,key)
+   const source=day===0?{url:'/audio/vera-change/demo/'+key+'.mp3?v=natural-2027-01',revoke:()=>{}}:await audioSource(client,slug,day,key)
    if(current!==job||!status.isConnected){source.revoke();return}
    job.source=source;audio.src=source.url;audio.playbackRate=rate;audio.defaultPlaybackRate=rate;audio.preservesPitch=true
    update('Audio listo. Si no comienza, pulsa ▶ en el reproductor.')

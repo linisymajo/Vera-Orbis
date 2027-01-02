@@ -21,7 +21,7 @@ try{
    if(req.method()==='OPTIONS')return json({})
    if(target.pathname==='/auth/v1/user')return json(u)
    const table=target.pathname.split('/').at(-1)
-   if(table==='digital_audio'){
+   if(table==='digital_audio_natural'){
       assert.equal(authorized,true)
       return json([{mp3_base64:(await readFile(new URL('../public/audio/vera-change/demo/phrase-1.mp3',import.meta.url))).toString('base64')}])
     }
@@ -56,7 +56,7 @@ try{
  await page.locator('[data-stop]').click()
  assert.equal(await page.locator('audio.vc-lesson-audio').count(),0)
  await page.locator('[data-read-audio]').click()
- await page.waitForFunction(()=>document.querySelector('audio.vc-lesson-audio')?.currentTime>0,{},{timeout:10000})
+ await page.waitForFunction(()=>(()=>{const a=document.querySelector('audio.vc-lesson-audio');return a&&a.currentTime>0&&a.playbackRate===1})(),{},{timeout:10000})
  await page.locator('[data-transcript]').click()
  assert.equal(await page.locator('.vc-dialogue').isVisible(),true)
  async function finish(){
