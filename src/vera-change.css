@@ -113,3 +113,5 @@
 .vc-resource-grid article p,.vc-journal-list article p{line-height:1.55;overflow-wrap:anywhere;margin:12px 0}.vc-journal-list article h3{margin:8px 0}.vc-journal-list small{display:block;margin-bottom:10px;color:#65748b}.vc-local-audio{display:grid;gap:12px;margin:15px 0}.vc-local-audio audio{width:100%;max-width:100%}
 @media(max-width:740px){.vc-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.vc-resource-grid,.vc-journal-list{grid-template-columns:1fr}.vc-stat-grid{gap:6px}.vc-stat-grid article{padding:12px 5px}.vc-stat-grid strong{font-size:1.4rem}.vc-stat-grid span{font-size:.72rem}.vc-passport-grid{gap:8px}.vc-passport{padding:13px}.vc-resource-nav{gap:6px}.vc-resource-nav .vc-btn{font-size:.72rem;padding:8px 10px}}
 .vc-ai-optional{border-top:1px solid #dfe3ed;margin-top:28px;padding-top:22px}.vc-ai-optional h3{margin:0 0 9px;font-size:1.3rem}.vc-ai-optional p{margin:10px 0;line-height:1.55}.vc-ai-optional form{padding:12px 0}.vc-ai-optional form .vc-self-check{display:flex!important;align-items:flex-start}
+
+.vc-lesson-audio{display:block;width:100%;max-width:420px;margin:10px 0 16px;min-height:42px}

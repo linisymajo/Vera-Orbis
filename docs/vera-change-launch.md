@@ -16,8 +16,7 @@ at least 7/9 in the final guided simulation; it is not a certified proficiency s
   Audio never leaves the browser; deleting local storage may remove it.
 - Six Survival Kits: printable HTML downloads, each with 40 expressions, a
   real-life checklist and five speaking missions. Open and print/save as PDF.
-- Vera Voice Guided: prewritten, interactive roleplay with compatible device
-  English text-to-speech and feedback. No AI pronunciation evaluation.
+- Vera Voice Guided: prewritten, interactive roleplay with pre-rendered synthetic English MP3 audio and feedback. No AI pronunciation evaluation.
 - Final Experience: 9 decisions, persisted best score and oral challenge.
 - Vocabulary Vault: 240 expressions searchable in Spanish or English.
 
@@ -70,3 +69,6 @@ Publish the demo after the intended live route is verified. Demonstrate the
 six-step daily mission and resources; share the approved unique price only.
 Invite a WhatsApp purchase inquiry, not automatic access. Avoid claims of
 fluency in 30 days, invented scarcity and fake testimonials.
+
+## Reliable playback update
+The free demo contains 13 public MP3 clips. The 30 private missions contain 390 MP3 clips (8 phrases, 1 dialogue, 1 reading, 3 guided roleplay prompts per mission) in digital_audio with entitlement RLS; do not commit paid MP3s to Git. Native audio controls support replay and slower listening, without requiring a device speech voice. All clips are synthetic voice, not recordings of teachers.
